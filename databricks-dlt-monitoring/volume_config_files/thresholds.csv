@@ -1,0 +1,20 @@
+domain,metric,level,value,unit,comparison,source_reference,is_active
+air,pm25,moderado,12,ug/m3,gt,Res2254-2017 punto de corte ICA PM2.5,true
+air,pm25,alerta,35.4,ug/m3,gt,Res2254-2017 punto de corte ICA PM2.5,true
+air,pm10,moderado,50,ug/m3,gt,Res2254-2017 limite anual PM10,true
+air,pm10,alerta,100,ug/m3,gt,Res2254-2017 limite 24h PM10,true
+air,co,moderado,5000,ug/m3,gt,Res2254-2017 limite CO 8h,true
+air,co,alerta,10820,ug/m3,gt,Res2254-2017 ICA CO danina 8h,true
+air,no2,moderado,100,ug/m3,gt,Res2254-2017 ICA NO2 aceptable 1h,true
+air,no2,alerta,190,ug/m3,gt,Res2254-2017 ICA NO2 danina 1h,true
+air,o3,moderado,107,ug/m3,gt,Res2254-2017 ICA O3 aceptable 8h,true
+air,o3,alerta,139,ug/m3,gt,Res2254-2017 ICA O3 danina 8h,true
+air,so2,moderado,94,ug/m3,gt,Res2254-2017 ICA SO2 aceptable 1h,true
+air,so2,alerta,198,ug/m3,gt,Res2254-2017 ICA SO2 danina 1h,true
+noise,laeq,limite,65,dB(A),gt,Res0627-2006 limite sector B diurno (default demo),true
+noise,laeq,moderado,65,dB(A),gt,Umbral operativo demo,true
+noise,laeq,alerta,75,dB(A),gt,Umbral operativo demo,true
+vibration,vmax,moderado,2.5,mm/s,gt,Umbral operativo sin norma (linea base),true
+vibration,vmax,alerta,5,mm/s,gt,Umbral operativo sin norma (linea base),true
+vibration,vmax_resultant,moderado,4.0,mm/s,gt,Umbral operativo sin norma (linea base),true
+vibration,vmax_resultant,alerta,8.0,mm/s,gt,Umbral operativo sin norma (linea base),true

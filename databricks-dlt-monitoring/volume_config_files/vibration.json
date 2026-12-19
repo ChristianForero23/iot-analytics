@@ -1,0 +1,110 @@
+{
+  "mapping_version": "1.0.0",
+  "source_name": "vibration-sensor",
+  "measurement_type": "structural-vibration",
+  "source_path_key": "landing_iot_hub_path",
+  "target_table": "${catalog}.silver.vibration_axis_readings",
+  "bad_records_table": "${catalog}.conformance.iot_parse_errors",
+  "dedup_keys": ["device_id", "event_time", "axis"],
+  "record_filter": {
+    "source_path": "$.measurementType",
+    "equals": "structural-vibration"
+  },
+  "common_fields": {
+    "device_id": {
+      "source_path": "$.deviceId",
+      "target_type": "string",
+      "required": true
+    },
+    "event_time": {
+      "source_path": "$.timestamp",
+      "target_type": "timestamp",
+      "required": true
+    },
+    "measurement_type": {
+      "source_path": "$.measurementType",
+      "target_type": "string",
+      "required": true
+    },
+    "protocol_selected": {
+      "source_path": "$.protocolSelected",
+      "target_type": "string",
+      "required": false
+    },
+    "station": {
+      "source_path": "$.location.station",
+      "target_type": "string",
+      "required": true
+    },
+    "point": {
+      "source_path": "$.location.point",
+      "target_type": "string",
+      "required": true
+    }
+  },
+  "fields": {
+    "axis": {
+      "source_path": "$.measurement.axis",
+      "target_type": "string",
+      "required": true
+    },
+    "vmax": {
+      "source_path": "$.measurement.vmax",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "peak_to_peak": {
+      "source_path": "$.measurement.peakToPeak",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "frequency": {
+      "source_path": "$.measurement.frequency",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "rms": {
+      "source_path": "$.measurement.rms",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "vector_peak": {
+      "source_path": "$.measurement.vectorPeak",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    }
+  },
+  "validations": {
+    "measurement_type_equals": "structural-vibration",
+    "required_object_paths": [
+      "$.measurement",
+      "$.location"
+    ],
+    "allowed_values": {
+      "$.measurement.axis": [
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "allowed_point_regex": "^M[0-9]+P1$",
+    "allow_extra_fields": true,
+    "on_missing_required": "error",
+    "on_cast_error": "error"
+  }
+}

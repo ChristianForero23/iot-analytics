@@ -1,0 +1,9 @@
+domain,metric,window,aggregation,is_active
+air,pm10,24h,mean,true
+air,pm25,24h,mean,true
+air,co,8h,mean,true
+air,o3,8h,mean,true
+air,no2,1h,mean,true
+air,so2,1h,mean,true
+noise,laeq,1h,energetic,true
+vibration,vmax_resultant,5min,max,true

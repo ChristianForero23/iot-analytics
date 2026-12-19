@@ -1,0 +1,8 @@
+resources:
+  volumes:
+    config_files:
+      name: "config_files"
+      catalog_name: ${resources.catalogs.main.name}
+      schema_name: ${resources.schemas.config_schema.name}
+      volume_type: MANAGED
+      comment: "JSONPath mappings, sensor catalog, thresholds, windows and ICA — the content is uploaded by deploy/deploy.sh (fs cp); the bundle only creates the empty Volume"

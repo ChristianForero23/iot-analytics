@@ -1,0 +1,40 @@
+metric,window,band_order,pc_low,pc_high,ica_low,ica_high,category,is_active
+pm25,24h,1,0,12,0,50,Buena,true
+pm25,24h,2,13,37,51,100,Aceptable,true
+pm25,24h,3,38,55,101,150,Danina grupos sensibles,true
+pm25,24h,4,56,150,151,200,Danina,true
+pm25,24h,5,151,250,201,300,Muy danina,true
+pm25,24h,6,251,500,301,500,Peligrosa,true
+pm10,24h,1,0,54,0,50,Buena,true
+pm10,24h,2,55,154,51,100,Aceptable,true
+pm10,24h,3,155,254,101,150,Danina grupos sensibles,true
+pm10,24h,4,255,354,151,200,Danina,true
+pm10,24h,5,355,424,201,300,Muy danina,true
+pm10,24h,6,425,604,301,500,Peligrosa,true
+co,8h,1,0,5094,0,50,Buena,true
+co,8h,2,5095,10819,51,100,Aceptable,true
+co,8h,3,10820,14254,101,150,Danina grupos sensibles,true
+co,8h,4,14255,17688,151,200,Danina,true
+co,8h,5,17689,34862,201,300,Muy danina,true
+co,8h,6,34863,57703,301,500,Peligrosa,true
+so2,1h,1,0,93,0,50,Buena,true
+so2,1h,2,94,197,51,100,Aceptable,true
+so2,1h,3,198,486,101,150,Danina grupos sensibles,true
+so2,1h,4,487,797,151,200,Danina,true
+so2,1h,5,798,1583,201,300,Muy danina,true
+so2,1h,6,1584,2629,301,500,Peligrosa,true
+no2,1h,1,0,100,0,50,Buena,true
+no2,1h,2,101,189,51,100,Aceptable,true
+no2,1h,3,190,677,101,150,Danina grupos sensibles,true
+no2,1h,4,678,1221,151,200,Danina,true
+no2,1h,5,1222,2349,201,300,Muy danina,true
+no2,1h,6,2350,3853,301,500,Peligrosa,true
+o3,8h,1,0,106,0,50,Buena,true
+o3,8h,2,107,138,51,100,Aceptable,true
+o3,8h,3,139,167,101,150,Danina grupos sensibles,true
+o3,8h,4,168,207,151,200,Danina,true
+o3,8h,5,208,394,201,300,Muy danina,true
+o3,1h,1,245,323,101,150,Danina grupos sensibles,true
+o3,1h,2,324,401,151,200,Danina,true
+o3,1h,3,402,794,201,300,Muy danina,true
+o3,1h,4,795,1185,301,500,Peligrosa,true

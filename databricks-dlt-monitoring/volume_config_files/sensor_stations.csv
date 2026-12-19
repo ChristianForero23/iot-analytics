@@ -1,0 +1,61 @@
+device_id,sensor_type,point,station,zone,location_reference,latitude,longitude
+air-quality-sensor-1,air-quality,M1P1,M1,Usme,Portal Usme / Av. Caracas Sur,4.5329,-74.1189
+noise-monitor-1,noise-level,M1P1-M1P5,M1,Usme,Portal Usme / Av. Caracas Sur,4.532905,-74.118895
+vibration-sensor-1,structural-vibration,M1P1,M1,Usme,Portal Usme / Av. Caracas Sur,4.532895,-74.118905
+air-quality-sensor-2,air-quality,M2P1,M2,Tunjuelito,Av. Boyaca con Autopista Sur,4.5582,-74.1338
+noise-monitor-2,noise-level,M2P1-M2P5,M2,Tunjuelito,Av. Boyaca con Autopista Sur,4.558205,-74.133795
+vibration-sensor-2,structural-vibration,M2P1,M2,Tunjuelito,Av. Boyaca con Autopista Sur,4.558195,-74.133805
+air-quality-sensor-3,air-quality,M3P1,M3,Kennedy,Av. Primero de Mayo / Castilla,4.5961,-74.1513
+noise-monitor-3,noise-level,M3P1-M3P5,M3,Kennedy,Av. Primero de Mayo / Castilla,4.596105,-74.151295
+vibration-sensor-3,structural-vibration,M3P1,M3,Kennedy,Av. Primero de Mayo / Castilla,4.596095,-74.151305
+air-quality-sensor-4,air-quality,M4P1,M4,Kennedy,Americas / Mundo Aventura,4.6253,-74.1435
+noise-monitor-4,noise-level,M4P1-M4P5,M4,Kennedy,Americas / Mundo Aventura,4.625305,-74.143495
+vibration-sensor-4,structural-vibration,M4P1,M4,Kennedy,Americas / Mundo Aventura,4.625295,-74.143505
+air-quality-sensor-5,air-quality,M5P1,M5,Fontibon,Av. Esperanza / Ciudad Salitre Occidental,4.6534,-74.1287
+noise-monitor-5,noise-level,M5P1-M5P5,M5,Fontibon,Av. Esperanza / Ciudad Salitre Occidental,4.653405,-74.128695
+vibration-sensor-5,structural-vibration,M5P1,M5,Fontibon,Av. Esperanza / Ciudad Salitre Occidental,4.653395,-74.128705
+air-quality-sensor-6,air-quality,M6P1,M6,Engativa,Av. Boyaca / Calle 26,4.6731,-74.1181
+noise-monitor-6,noise-level,M6P1-M6P5,M6,Engativa,Av. Boyaca / Calle 26,4.673105,-74.118095
+vibration-sensor-6,structural-vibration,M6P1,M6,Engativa,Av. Boyaca / Calle 26,4.673095,-74.118105
+air-quality-sensor-7,air-quality,M7P1,M7,Teusaquillo,CAN / Carrera 50,4.6476,-74.0939
+noise-monitor-7,noise-level,M7P1-M7P5,M7,Teusaquillo,CAN / Carrera 50,4.647605,-74.093895
+vibration-sensor-7,structural-vibration,M7P1,M7,Teusaquillo,CAN / Carrera 50,4.647595,-74.093905
+air-quality-sensor-8,air-quality,M8P1,M8,Puente Aranda,Carrera 30 / Calle 13,4.6195,-74.1031
+noise-monitor-8,noise-level,M8P1-M8P5,M8,Puente Aranda,Carrera 30 / Calle 13,4.619505,-74.103095
+vibration-sensor-8,structural-vibration,M8P1,M8,Puente Aranda,Carrera 30 / Calle 13,4.619495,-74.103105
+air-quality-sensor-9,air-quality,M9P1,M9,Los Martires,Ricaurte / Carrera 27,4.6089,-74.0961
+noise-monitor-9,noise-level,M9P1-M9P5,M9,Los Martires,Ricaurte / Carrera 27,4.608905,-74.096095
+vibration-sensor-9,structural-vibration,M9P1,M9,Los Martires,Ricaurte / Carrera 27,4.608895,-74.096105
+air-quality-sensor-10,air-quality,M10P1,M10,Santa Fe,San Victorino / Av. Jimenez,4.6027,-74.0789
+noise-monitor-10,noise-level,M10P1-M10P5,M10,Santa Fe,San Victorino / Av. Jimenez,4.602705,-74.078895
+vibration-sensor-10,structural-vibration,M10P1,M10,Santa Fe,San Victorino / Av. Jimenez,4.602695,-74.078905
+air-quality-sensor-11,air-quality,M11P1,M11,Chapinero,Calle 45 / Carrera 13,4.6373,-74.0647
+noise-monitor-11,noise-level,M11P1-M11P5,M11,Chapinero,Calle 45 / Carrera 13,4.637305,-74.064695
+vibration-sensor-11,structural-vibration,M11P1,M11,Chapinero,Calle 45 / Carrera 13,4.637295,-74.064705
+air-quality-sensor-12,air-quality,M12P1,M12,Chapinero,Calle 63 / Carrera 11,4.6509,-74.0616
+noise-monitor-12,noise-level,M12P1-M12P5,M12,Chapinero,Calle 63 / Carrera 11,4.650905,-74.061595
+vibration-sensor-12,structural-vibration,M12P1,M12,Chapinero,Calle 63 / Carrera 11,4.650895,-74.061605
+air-quality-sensor-13,air-quality,M13P1,M13,Barrios Unidos,Calle 72 / Carrera 24,4.6662,-74.0719
+noise-monitor-13,noise-level,M13P1-M13P5,M13,Barrios Unidos,Calle 72 / Carrera 24,4.666205,-74.071895
+vibration-sensor-13,structural-vibration,M13P1,M13,Barrios Unidos,Calle 72 / Carrera 24,4.666195,-74.071905
+air-quality-sensor-14,air-quality,M14P1,M14,Engativa,Calle 80 / Av. Boyaca,4.6934,-74.1046
+noise-monitor-14,noise-level,M14P1-M14P5,M14,Engativa,Calle 80 / Av. Boyaca,4.693405,-74.104595
+vibration-sensor-14,structural-vibration,M14P1,M14,Engativa,Calle 80 / Av. Boyaca,4.693395,-74.104605
+air-quality-sensor-15,air-quality,M15P1,M15,Suba,Av. Suba / Niza,4.7105,-74.0738
+noise-monitor-15,noise-level,M15P1-M15P5,M15,Suba,Av. Suba / Niza,4.710505,-74.073795
+vibration-sensor-15,structural-vibration,M15P1,M15,Suba,Av. Suba / Niza,4.710495,-74.073805
+air-quality-sensor-16,air-quality,M16P1,M16,Usaquen,Calle 100 / Autopista Norte,4.6849,-74.0517
+noise-monitor-16,noise-level,M16P1-M16P5,M16,Usaquen,Calle 100 / Autopista Norte,4.684905,-74.051695
+vibration-sensor-16,structural-vibration,M16P1,M16,Usaquen,Calle 100 / Autopista Norte,4.684895,-74.051705
+air-quality-sensor-17,air-quality,M17P1,M17,Usaquen,Calle 116 / Carrera 15,4.6998,-74.0422
+noise-monitor-17,noise-level,M17P1-M17P5,M17,Usaquen,Calle 116 / Carrera 15,4.699805,-74.042195
+vibration-sensor-17,structural-vibration,M17P1,M17,Usaquen,Calle 116 / Carrera 15,4.699795,-74.042205
+air-quality-sensor-18,air-quality,M18P1,M18,Usaquen,Cedritos / Calle 140,4.7241,-74.0347
+noise-monitor-18,noise-level,M18P1-M18P5,M18,Usaquen,Cedritos / Calle 140,4.724105,-74.034695
+vibration-sensor-18,structural-vibration,M18P1,M18,Usaquen,Cedritos / Calle 140,4.724095,-74.034705
+air-quality-sensor-19,air-quality,M19P1,M19,Usaquen,Toberin / Calle 161,4.7439,-74.0435
+noise-monitor-19,noise-level,M19P1-M19P5,M19,Usaquen,Toberin / Calle 161,4.743905,-74.043495
+vibration-sensor-19,structural-vibration,M19P1,M19,Usaquen,Toberin / Calle 161,4.743895,-74.043505
+air-quality-sensor-20,air-quality,M20P1,M20,Usaquen,Portal Norte / Calle 170,4.7549,-74.0463
+noise-monitor-20,noise-level,M20P1-M20P5,M20,Usaquen,Portal Norte / Calle 170,4.754905,-74.046295
+vibration-sensor-20,structural-vibration,M20P1,M20,Usaquen,Portal Norte / Calle 170,4.754895,-74.046305

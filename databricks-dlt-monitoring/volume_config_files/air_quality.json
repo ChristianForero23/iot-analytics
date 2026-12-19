@@ -1,0 +1,98 @@
+{
+  "mapping_version": "1.0.0",
+  "source_name": "air-quality-sensor",
+  "measurement_type": "air-quality",
+  "source_path_key": "landing_iot_hub_path",
+  "target_table": "${catalog}.silver.air_quality_readings",
+  "bad_records_table": "${catalog}.conformance.iot_parse_errors",
+  "dedup_keys": ["device_id", "event_time"],
+  "record_filter": {
+    "source_path": "$.measurementType",
+    "equals": "air-quality"
+  },
+  "common_fields": {
+    "device_id": {
+      "source_path": "$.deviceId",
+      "target_type": "string",
+      "required": true
+    },
+    "event_time": {
+      "source_path": "$.timestamp",
+      "target_type": "timestamp",
+      "required": true
+    },
+    "measurement_type": {
+      "source_path": "$.measurementType",
+      "target_type": "string",
+      "required": true
+    },
+    "protocol_selected": {
+      "source_path": "$.protocolSelected",
+      "target_type": "string",
+      "required": false
+    }
+  },
+  "fields": {
+    "co": {
+      "source_path": "$.measurement.co",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "no2": {
+      "source_path": "$.measurement.no2",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "o3": {
+      "source_path": "$.measurement.o3",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "pm10": {
+      "source_path": "$.measurement.pm10",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "pm25": {
+      "source_path": "$.measurement.pm25",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    },
+    "so2": {
+      "source_path": "$.measurement.so2",
+      "target_type": "double",
+      "required": true,
+      "quality": {
+        "min": 0.0
+      }
+    }
+  },
+  "validations": {
+    "measurement_type_equals": "air-quality",
+    "required_object_paths": [
+      "$.measurement"
+    ],
+    "forbidden_fields": [
+      "$.measurement.aqi",
+      "$.aqi"
+    ],
+    "allow_extra_fields": true,
+    "on_missing_required": "error",
+    "on_cast_error": "error"
+  }
+}

@@ -1,0 +1,28 @@
+resources:
+  schemas:
+    bronze_schema:
+      name: "bronze"
+      catalog_name: ${resources.catalogs.main.name}
+      storage_root: ${resources.external_locations.ext_loc_bronze.url}
+      comment: "Raw IoT data, deduplicated — managed by bundle"
+
+    silver_schema:
+      name: "silver"
+      catalog_name: ${resources.catalogs.main.name}
+      storage_root: ${resources.external_locations.ext_loc_silver.url}
+      comment: "Clean readings per sensor type + reference tables — managed by bundle"
+
+    gold_schema:
+      name: "gold"
+      catalog_name: ${resources.catalogs.main.name}
+      storage_root: ${resources.external_locations.ext_loc_gold.url}
+      comment: "Indicators, time series and dashboard views — managed by bundle"
+
+    config_schema:
+      name: ${var.config_schema}
+      catalog_name: ${resources.catalogs.main.name}
+      # No storage_root of its own: it inherits the catalog's (ext_loc_default), which is
+      # a small container separate from bronze/silver/gold — not Databricks' internal
+      # managed storage, because the catalog creation API of the "direct" engine
+      # requires it to be explicit (see the comment in resources/catalog.yml).
+      comment: "Volume with the declarative configuration files (mappings, thresholds, windows, ICA) — managed by bundle"

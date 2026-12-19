@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    pipeline_iot_medallion:
+      name: "pipeline-iot-medallion"
+      catalog: ${resources.catalogs.main.name}
+      # Default schema for any unqualified table (it should not apply to any: all
+      # tables in src/my_transformation.py are explicitly qualified as
+      # bronze.*/silver.*/gold.*). "target" is not used: a pipeline with tables in
+      # several schemas must use "schema", not "target" (see the Lakeflow Declarative Pipelines docs).
+      schema: ${resources.schemas.bronze_schema.name}
+      serverless: true
+      continuous: false
+      photon: true
+      libraries:
+        - file:
+            path: ../src/my_transformation.py
+      configuration:
+        bundle.landingPath: "abfss://${var.landing_container}@${var.storage_account}.dfs.core.windows.net/${var.landing_path}"
+        bundle.configVolume: "/Volumes/${var.catalog_name}/${var.config_schema}/config_files"

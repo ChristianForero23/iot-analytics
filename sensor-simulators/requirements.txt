@@ -1,0 +1,9 @@
+# Runtime dependencies: required to run the simulator.
+# Install with: pip install -r requirements.txt
+
+joblib>=1.4
+numpy>=1.26
+pandas>=2.2
+paho-mqtt>=2.1
+python-dotenv>=1.0
+scikit-learn>=1.5

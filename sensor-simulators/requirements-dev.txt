@@ -1,0 +1,11 @@
+# Development dependencies: model training and notebooks.
+# Includes the runtime dependencies plus exploration and data tools.
+# Install with: pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+ipykernel>=6.29
+matplotlib>=3.9
+openpyxl>=3.1
+python-dotenv>=1.0
+requests>=2.32

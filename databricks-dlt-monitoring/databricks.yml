@@ -1,0 +1,55 @@
+bundle:
+  name: northwind-metro-monitoring
+  # Required to manage catalogs / external_locations as bundle resources
+  # (with the "terraform" engine, which is the default, those two resource types do not exist).
+  engine: direct
+
+variables:
+  catalog_name:
+    description: "Name of the Unity Catalog catalog that the bundle will create"
+  config_schema:
+    description: "Schema (metastore managed storage) that holds the configuration files Volume"
+    default: "config"
+  storage_account:
+    description: "Name of the ADLS Gen2 storage account (HNS enabled)"
+  storage_credential_name:
+    description: "Name of the Unity Catalog Storage Credential (Azure Managed Identity)"
+  access_connector_id:
+    description: "Full resource ID of the Access Connector for Azure Databricks"
+  landing_container:
+    description: "Source container for Autoloader (raw JSON)"
+    default: "landing"
+  landing_path:
+    description: "Subfolder inside the landing container where files arrive"
+    default: "ioth-northwind-metro-poc-dev-27/"
+  bronze_container:
+    description: "Dedicated container for the bronze schema storage_root"
+    default: "bronze"
+  silver_container:
+    description: "Dedicated container for the silver schema storage_root"
+    default: "silver"
+  gold_container:
+    description: "Dedicated container for the gold schema storage_root"
+    default: "gold"
+  default_container:
+    description: "Dedicated container for the catalog storage_root (inherited by the config schema)"
+    default: "config"
+  warehouse_cluster_size:
+    description: "Size of the serverless SQL Warehouse for the dashboard"
+    default: "2X-Small"
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    # NOTE: do NOT use 'mode: development' here. That mode forces a "dev_<user>_" prefix on
+    # new resource names (meant to keep several devs from colliding in a shared workspace)
+    # and ignores any presets.name_prefix override placed on top of it.
+    # This bundle represents ONE real, concrete environment (not isolated per-developer copies):
+    # the schema names (bronze/silver/gold/config) are hardcoded in
+    # src/my_transformation.py and in the dashboard, so they must stay exact, with no prefix.
+    # The host is NOT defined here: variable interpolation is not supported for
+    # workspace.host. deploy.sh exports the DATABRICKS_HOST environment variable before
+    # calling `databricks bundle deploy`, and the CLI picks it up automatically.

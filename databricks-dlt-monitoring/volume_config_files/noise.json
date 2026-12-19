@@ -1,0 +1,102 @@
+{
+  "mapping_version": "1.0.0",
+  "source_name": "noise-monitor",
+  "measurement_type": "noise-level",
+  "source_path_key": "landing_iot_hub_path",
+  "target_table": "${catalog}.silver.noise_readings",
+  "bad_records_table": "${catalog}.conformance.iot_parse_errors",
+  "dedup_keys": ["device_id", "event_time", "point"],
+  "record_filter": {
+    "source_path": "$.measurementType",
+    "equals": "noise-level"
+  },
+  "common_fields": {
+    "device_id": {
+      "source_path": "$.deviceId",
+      "target_type": "string",
+      "required": true
+    },
+    "event_time": {
+      "source_path": "$.timestamp",
+      "target_type": "timestamp",
+      "required": true
+    },
+    "measurement_type": {
+      "source_path": "$.measurementType",
+      "target_type": "string",
+      "required": true
+    },
+    "protocol_selected": {
+      "source_path": "$.protocolSelected",
+      "target_type": "string",
+      "required": false
+    },
+    "station": {
+      "source_path": "$.location.station",
+      "target_type": "string",
+      "required": true
+    },
+    "point": {
+      "source_path": "$.location.point",
+      "target_type": "string",
+      "required": true
+    }
+  },
+  "fields": {
+    "laeq": {
+      "source_path": "$.measurement.laeq",
+      "target_type": "double",
+      "required": true
+    },
+    "max": {
+      "source_path": "$.measurement.max",
+      "target_type": "double",
+      "required": true
+    },
+    "min": {
+      "source_path": "$.measurement.min",
+      "target_type": "double",
+      "required": true
+    },
+    "laeqi": {
+      "source_path": "$.measurement.laeqi",
+      "target_type": "double",
+      "required": true
+    },
+    "lzeq": {
+      "source_path": "$.measurement.lzeq",
+      "target_type": "double",
+      "required": true
+    },
+    "l5": {
+      "source_path": "$.measurement.l5",
+      "target_type": "double",
+      "required": true
+    },
+    "l50": {
+      "source_path": "$.measurement.l50",
+      "target_type": "double",
+      "required": true
+    },
+    "l95": {
+      "source_path": "$.measurement.l95",
+      "target_type": "double",
+      "required": true
+    }
+  },
+  "validations": {
+    "measurement_type_equals": "noise-level",
+    "required_object_paths": [
+      "$.measurement",
+      "$.location"
+    ],
+    "forbidden_fields": [
+      "$.location.microphonePosition",
+      "$.microphonePosition"
+    ],
+    "allowed_point_regex": "^M[0-9]+P[1-5]$",
+    "allow_extra_fields": true,
+    "on_missing_required": "error",
+    "on_cast_error": "error"
+  }
+}

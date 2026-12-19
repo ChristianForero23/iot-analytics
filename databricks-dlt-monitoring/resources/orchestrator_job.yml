@@ -1,0 +1,44 @@
+resources:
+  jobs:
+    orchestrator_iot_2h:
+      name: "job-orchestrator-iot-2h"
+      # Fires only when a new file arrives in the landing zone (not manual, no cron
+      # 'schedule'). The pipeline is already in Triggered mode (continuous: false in
+      # pipeline.yml) — this job is what gives it a regular cadence without leaving compute
+      # running 24/7, during a fixed 2h window from the file's arrival.
+      trigger:
+        file_arrival:
+          url: "abfss://${var.landing_container}@${var.storage_account}.dfs.core.windows.net/${var.landing_path}"
+          # If several files arrive close together, they are grouped into a single trigger.
+          min_time_between_triggers_seconds: 60
+          # Waits for the batch of files to settle before triggering.
+          wait_after_last_change_seconds: 60
+      # With a run in progress (2h window active), new arrivals are already covered by
+      # that window's internal polling (it runs the pipeline every 4 min). queue:
+      # enabled=false makes those extra triggers get DISCARDED instead of being queued
+      # to start a new window when it ends — a single 2h window per burst of activity,
+      # not a chain while data keeps arriving. Confirmed against the official docs:
+      # https://docs.databricks.com/aws/en/jobs/configure-job
+      queue:
+        enabled: false
+      max_concurrent_runs: 1
+      parameters:
+        - name: pipeline_id
+          default: ${resources.pipelines.pipeline_iot_medallion.id}
+        - name: interval_seconds
+          default: "240"
+        - name: duration_seconds
+          default: "7200"
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+      tasks:
+        - task_key: run_orchestrator
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/orchestrator_iot_2h.py
+            parameters:
+              - "{{job.parameters.pipeline_id}}"
+              - "{{job.parameters.interval_seconds}}"
+              - "{{job.parameters.duration_seconds}}"

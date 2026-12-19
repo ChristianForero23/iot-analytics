@@ -1,0 +1,45 @@
+resources:
+  external_locations:
+    # Catalog-qualified name: external locations are GLOBAL metastore objects, not
+    # per-workspace. If two environments (e.g. two different workspaces) share the same
+    # Unity Catalog metastore, fixed names like "ext-loc-bronze" collide across
+    # environments — each catalog needs its own, with its own name.
+    ext_loc_landing:
+      name: "ext-loc-${var.catalog_name}-landing"
+      url: "abfss://${var.landing_container}@${var.storage_account}.dfs.core.windows.net/"
+      credential_name: ${var.storage_credential_name}
+      comment: "Autoloader source (raw JSON from IoT sensors) — managed by bundle"
+
+    ext_loc_bronze:
+      name: "ext-loc-${var.catalog_name}-bronze"
+      url: "abfss://${var.bronze_container}@${var.storage_account}.dfs.core.windows.net/"
+      credential_name: ${var.storage_credential_name}
+      comment: "Storage root for the bronze schema — managed by bundle"
+
+    ext_loc_silver:
+      name: "ext-loc-${var.catalog_name}-silver"
+      url: "abfss://${var.silver_container}@${var.storage_account}.dfs.core.windows.net/"
+      credential_name: ${var.storage_credential_name}
+      comment: "Storage root for the silver schema — managed by bundle"
+
+    ext_loc_gold:
+      name: "ext-loc-${var.catalog_name}-gold"
+      url: "abfss://${var.gold_container}@${var.storage_account}.dfs.core.windows.net/"
+      credential_name: ${var.storage_credential_name}
+      comment: "Storage root for the gold schema — managed by bundle"
+
+    ext_loc_default:
+      name: "ext-loc-${var.catalog_name}-default"
+      url: "abfss://${var.default_container}@${var.storage_account}.dfs.core.windows.net/"
+      credential_name: ${var.storage_credential_name}
+      comment: "Default storage root for the catalog (used by the config schema) — managed by bundle"
+
+  catalogs:
+    main:
+      name: ${var.catalog_name}
+      comment: "Catalog for the Northwind Metro environmental monitoring pipeline — managed by bundle"
+      # Explicit storage_root: without it, the catalog creation API of the "direct"
+      # engine fails with "Metastore storage root URL does not exist" on metastores that
+      # use Default Storage (it does not infer the default the way the UI/SQL does). The
+      # config schema does not define its own storage_root, so it inherits this one.
+      storage_root: ${resources.external_locations.ext_loc_default.url}
